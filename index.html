@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Giáng Sinh Ấm Áp</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(circle at top, #17324d, #070d16 75%);
+      color: #fff;
+      font-family: system-ui, -apple-system, sans-serif;
+      overflow: hidden;
+      text-align: center;
+      padding: 24px;
+    }
+    canvas { position: fixed; inset: 0; pointer-events: none; }
+    .card {
+      position: relative;
+      z-index: 1;
+      max-width: 420px;
+      padding: 28px 22px;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+    }
+    .tree { font-size: 84px; line-height: 1; filter: drop-shadow(0 0 18px rgba(255, 214, 102, 0.55)); }
+    h1 { margin-top: 14px; font-size: 24px; }
+    p { margin-top: 10px; line-height: 1.6; color: #e8eef7; }
+    .sign { margin-top: 16px; font-weight: 600; color: #ffd166; }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+  <div class="card">
+    <div class="tree">🎄</div>
+    <h1>Giáng sinh vui vẻ, [Tên Người Yêu]!</h1>
+    <p>Cảm ơn vì đã ở bên mình suốt năm qua. Mong mùa Noel này và nhiều mùa sau nữa mình vẫn đi cùng nhau.</p>
+    <div class="sign">— Từ [Tên Của Bạn]</div>
+  </div>
+  <script>
+    const c = document.getElementById("snow"), ctx = c.getContext("2d");
+    const resize = () => { c.width = innerWidth; c.height = innerHeight; };
+    resize(); addEventListener("resize", resize);
+    const flakes = Array.from({ length: 90 }, () => ({
+      x: Math.random() * c.width, y: Math.random() * c.height,
+      r: Math.random() * 3 + 1, s: Math.random() * 1.4 + 0.5
+    }));
+    (function draw() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      for (const f of flakes) {
+        ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+        f.y += f.s; if (f.y > c.height) { f.y = -5; f.x = Math.random() * c.width; }
+      }
+      requestAnimationFrame(draw);
+    })();
+  </script>
+</body>
+</html>
